@@ -310,6 +310,10 @@ document.documentElement.dataset.theme = window.matchMedia && matchMedia('(prefe
   .modal input:focus,.modal select:focus{border-color:var(--accent)}
   .modal select{appearance:none;-webkit-appearance:none;cursor:pointer;padding-right:36px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none' stroke='%238e8e93' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 13px center;background-size:12px 8px}
   .modal select:disabled{opacity:.6;cursor:default}
+  /* iPhone/Safari: los campos de fecha traen un ancho mínimo propio y se salen del formulario */
+  input[type=date]{-webkit-appearance:none;appearance:none;min-width:0;max-width:100%;width:100%;box-sizing:border-box;min-height:44px}
+  input[type=date]::-webkit-date-and-time-value{text-align:left;margin:0}
+  label.mfl input[type=date]{width:auto}
   .inwrap{display:block;position:relative}
   .inwrap input{padding-right:52px !important}
   .paypick{position:absolute;right:6px;top:6px;bottom:0;width:40px;display:grid;place-items:center;border-radius:8px;color:var(--muted)}
