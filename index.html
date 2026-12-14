@@ -509,6 +509,77 @@ document.documentElement.dataset.theme = window.matchMedia && matchMedia('(prefe
     table.ltab .c-act{order:3;margin-left:auto}
     table.ltab .c-hide{display:none}
   }
+  /* ===== Rediseño móvil: campana, barra inferior, hoja "+", calendario y cuentas más limpias ===== */
+  .bellwrap{position:relative}
+  .bell{position:relative;width:40px;min-height:40px;padding:0;display:inline-flex;align-items:center;justify-content:center}
+  .bell svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+  .bdg{position:absolute;top:-5px;right:-5px;min-width:18px;height:18px;padding:0 4px;border-radius:99px;background:var(--red);color:#fff;font-size:11px;font-weight:700;font-style:normal;display:grid;place-items:center;box-shadow:0 0 0 2px var(--bg)}
+  .npanel{position:absolute;right:0;top:calc(100% + 8px);width:min(360px,calc(100vw - 28px));max-height:min(70vh,480px);overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:0 18px 50px rgba(0,0,0,.28);padding:6px;z-index:30;transform-origin:top right;opacity:0;visibility:hidden;transform:translateY(-8px) scale(.96);pointer-events:none;transition:opacity .14s ease,transform .14s ease,visibility 0s .14s}
+  .npanel.open{opacity:1;visibility:visible;transform:none;pointer-events:auto;transition:opacity .22s cubic-bezier(.23,1,.32,1),transform .22s cubic-bezier(.23,1,.32,1),visibility 0s}
+  .nph{display:flex;justify-content:space-between;align-items:center;padding:10px 12px 6px;font-size:14px}
+  .nph span{background:var(--fill);color:var(--muted);font-size:12px;font-weight:700;border-radius:99px;padding:2px 8px}
+  .nrow{display:flex;gap:10px;padding:10px 12px}
+  .nrow+.nrow{border-top:1px solid var(--line)}
+  .npanel.open .nrow{animation:nin .26s cubic-bezier(.23,1,.32,1) both;animation-delay:calc(var(--i) * 35ms)}
+  @keyframes nin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .nrow .ai{flex:none;font-size:16px;line-height:1.4}
+  .nrow .at{font-size:13.5px;line-height:1.45}
+  .nrow a{display:inline-block;margin-top:4px;color:var(--accent);font-weight:600;font-size:13px;text-decoration:none}
+  .nempty{padding:24px 16px;text-align:center;color:var(--muted);font-size:13.5px}
+  .nempty b{display:block;color:var(--text);margin-bottom:2px;font-size:14.5px}
+  .toolbar .mname[data-a]{cursor:pointer}
+  .xbtn{flex:none;align-self:flex-start;width:28px;height:28px;padding:0;display:grid;place-items:center;background:var(--fill);color:var(--muted);font-size:13px}
+  .only-m{display:none}
+  .tabbar,.sheet,.sheet-scrim{display:none}
+  .dpb{display:block;position:relative;width:100%;margin-top:6px;border:1.5px solid transparent;background:var(--fill);border-radius:10px;padding:10px 40px 10px 12px;font-size:15px;color:var(--text);text-align:left;min-height:44px;cursor:pointer;font-family:inherit;font-weight:400}
+  .dpb::after{content:"";position:absolute;right:13px;top:50%;width:16px;height:16px;margin-top:-8px;border:1.5px solid var(--muted);border-top-width:5px;border-radius:3px;box-sizing:border-box}
+  .dpb:focus-visible{border-color:var(--accent);outline:0}
+  label.mfl .dpb{width:auto;min-width:150px}
+  #cal{position:fixed;inset:0;z-index:85;display:none;place-items:center;padding:16px}
+  #cal.open{display:grid}
+  .calscrim{position:absolute;inset:0;background:var(--overlay)}
+  .calbox{position:relative;width:312px;max-width:100%;background:var(--card);border-radius:22px;padding:14px 12px 8px;box-shadow:0 24px 70px rgba(0,0,0,.35)}
+  .calh{display:flex;align-items:center;gap:6px;padding:0 6px 8px}
+  .calh b{flex:1;font-size:16px}
+  .calnav{width:32px;height:32px;border:0;border-radius:99px;background:var(--fill);color:var(--text);font-size:20px;line-height:1;cursor:pointer}
+  .calg{display:grid;grid-template-columns:repeat(7,1fr);justify-items:center}
+  .calg i{font-style:normal;font-size:12px;font-weight:600;color:var(--muted);padding:6px 0}
+  .cd{width:36px;height:36px;border:0;border-radius:99px;background:none;color:var(--text);font-size:14px;cursor:pointer;font-family:inherit}
+  .cd:hover{background:var(--fill)}
+  .cd.today{box-shadow:inset 0 0 0 1px var(--accent);color:var(--accent);font-weight:700}
+  .cd.on{background:var(--accent);color:#fff;font-weight:700}
+  .calf{display:flex;justify-content:space-between;padding:4px 4px 0}
+  .calf .linkbtn{padding:10px 12px}
+  .calf .linkbtn.on{font-weight:700}
+  @media (max-width:900px){
+    .toolbar .tb-actions{display:none}
+    main{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
+    .only-m{display:block}
+    .tabbar{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--card);border-top:1px solid var(--line);padding:8px 4px calc(6px + env(safe-area-inset-bottom))}
+    .tab{border:0;background:none;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;font-weight:500;min-height:46px;cursor:pointer;padding:2px 0;font-family:inherit}
+    .tab svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+    .tab.on{color:var(--accent);font-weight:700}
+    .tabplus{position:absolute;left:50%;top:-22px;margin-left:-28px;width:56px;height:56px;border:0;border-radius:99px;background:var(--accent);display:grid;place-items:center;box-shadow:0 6px 18px rgba(0,0,0,.28);cursor:pointer;transition:transform .12s}
+    .tabplus:active{transform:scale(.96)}
+    .tabplus svg{width:26px;height:26px;fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round}
+    .sheet-scrim{display:block;position:fixed;inset:0;background:var(--overlay);z-index:71;opacity:0;pointer-events:none;transition:opacity .22s}
+    body.sheet-open .sheet-scrim{opacity:1;pointer-events:auto}
+    .sheet{display:block;position:fixed;left:0;right:0;bottom:0;z-index:72;background:var(--card);border-radius:22px 22px 0 0;padding:10px 16px calc(16px + env(safe-area-inset-bottom));transform:translateY(105%);transition:transform .3s cubic-bezier(.32,.72,0,1);box-shadow:0 -10px 40px rgba(0,0,0,.25)}
+    body.sheet-open .sheet{transform:none}
+    .sh-grab{width:38px;height:4px;border-radius:99px;background:var(--line);margin:0 auto 12px}
+    .sh-t{margin:0 0 14px;text-align:center;font-size:16px;font-weight:700}
+    .sh-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+    .sh-b{border:0;background:var(--fill);color:var(--text);border-radius:14px;padding:16px 8px;display:flex;flex-direction:column;align-items:center;gap:8px;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit}
+    .sh-b:disabled{opacity:.4;cursor:not-allowed}
+    .sh-b i{width:40px;height:40px;border-radius:99px;background:var(--card);display:grid;place-items:center}
+    .sh-b svg{width:20px;height:20px;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+    .sh-list{background:var(--fill);border-radius:14px;overflow:hidden}
+    .sh-r{display:flex;align-items:center;gap:12px;width:100%;border:0;background:none;color:var(--text);padding:0 14px;min-height:50px;font-size:15px;cursor:pointer;font-family:inherit;text-align:left}
+    .sh-r+.sh-r{border-top:1px solid var(--line)}
+    .sh-r svg{width:18px;height:18px;fill:none;stroke:var(--muted);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+    .sh-r span{flex:1}
+    .sh-r em{font-style:normal;color:var(--muted);font-size:18px}
+  }
 </style>
 </head>
 <body>
@@ -526,10 +597,10 @@ document.documentElement.dataset.theme = window.matchMedia && matchMedia('(prefe
       <div class="tb-month">
         <div class="seg">
           <button data-a="prev" aria-label="Mes anterior">‹</button>
-          <span class="mname" id="mname"></span>
+          <span class="mname" id="mname" data-a="today" title="Volver al mes actual"></span>
           <button data-a="next" aria-label="Mes siguiente">›</button>
         </div>
-        <button class="btn btn-soft" data-a="today">Hoy</button>
+        <div class="bellwrap"><button class="btn btn-soft bell" id="bell" data-a="bell" aria-haspopup="dialog" aria-expanded="false" aria-label="Notificaciones"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><i class="bdg" id="bdg" style="display:none"></i></button><div class="npanel" id="npanel" role="dialog" aria-label="Notificaciones"></div></div>
       </div>
       <div class="tb-actions">
         <button class="btn btn-dark" data-a="add" data-k="expenses">− Gasto</button>
@@ -540,6 +611,11 @@ document.documentElement.dataset.theme = window.matchMedia && matchMedia('(prefe
     <div id="view"></div>
   </main>
 </div>
+
+<nav class="tabbar" id="tabbar" aria-label="Principal"></nav>
+<div class="sheet-scrim" data-a="sheetclose"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="¿Qué quieres registrar?"></div>
+<div id="cal"></div>
 
 <div class="gate" id="gate" role="main" aria-live="polite"></div>
 <div class="overlay" id="overlay"><div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mtitle"></div></div>
@@ -617,6 +693,17 @@ const SOURCES = [
 const srcOf = k => SOURCES.find(s => s[0] === k) || SOURCES.find(s => s[0] === 'otro');
 const CATS = ['Comida','Transporte','Personal','Hogar','Ocio','Salud','Educación','Otro'];
 const CAT_COL = ['#ff9f0a','#0a84ff','#ff5a52','#30b455','#af52de','#ff6b9d','#32ade6','#8e8e93'];
+/* Categorías de gastos propias (se guardan en S.settings.cats) */
+const CUSTOM_COL = ['#5e5ce6','#ff375f','#64d2ff','#ffd60a','#66d4cf','#ac8e68','#bf5af2','#ff8a65'];
+const NEW_CAT = '__nueva';
+const customCats = () => (S && S.settings && Array.isArray(S.settings.cats)) ? S.settings.cats : [];
+const allCats = () => [...CATS, ...customCats()];
+const catCols = () => [...CAT_COL, ...customCats().map((_, i) => CUSTOM_COL[i % CUSTOM_COL.length])];
+const catNorm = t => t.trim().toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+const catExists = n => allCats().some(c => catNorm(c) === catNorm(n));
+/* Celular / pantalla angosta (igual que el punto de corte del menú lateral) */
+const MQ = window.matchMedia('(max-width:900px)');
+const mob = () => MQ.matches;
 const ICONS = [['✈️','Viaje'],['🏍️','Moto'],['🚗','Carro'],['🎓','Estudio'],['🏠','Vivienda'],['💻','Tecnología'],['🎁','Regalo'],['🛟','Salvavidas / emergencia'],['🗓️','Gastos de la semana'],['🎉','Ocio'],['💍','Evento'],['🐶','Mascota'],['🧰','Negocio'],['💳','Pago de tarjeta'],['🧾','Impuestos / seguridad social'],['🐷','Ahorro general'],['🎯','Otro objetivo']];
 const POT_COL = ['#ff5a52','#0a84ff','#30b455','#af52de','#ff9f0a','#32ade6','#ff6b9d','#5e5ce6'];
 const TEMPLATES = {
@@ -652,15 +739,45 @@ const STATUS = {evaluar:['Por evaluar','info'], abierta:['Cuenta abierta','ok'],
    Entidades y logos centralizados: para cambiar o agregar un logo solo se toca este mapa y la carpeta logos/.
    Efectivo no es una marca: usa un ícono genérico. Una entidad sin logo registrado muestra su nombre, nunca un logo inventado. */
 const ENTITIES = {
-  efectivo:   {name:'Efectivo',     logo:null,                   color:'#30b455'},
-  bancolombia:{name:'Bancolombia',  logo:'logos/bancolombia.svg', color:'#fdda24'},
-  nu:         {name:'Nu',           logo:'logos/nu.svg',          color:'#820ad1'},
-  nequi:      {name:'Nequi',        logo:'logos/nequi.svg',       color:'#da0081'},
-  rappipay:   {name:'RappiPay',     logo:'logos/rappi.svg',       color:'#ff441f'},
-  davivienda: {name:'Davivienda',   logo:'logos/davivienda.svg',  color:'#ed1c27'},
-  otra:       {name:'Otra entidad', logo:null,                   color:'#8e8e93'},
+  efectivo:   {name:'Efectivo',        logo:null,                    color:'#30b455'},
+  bancolombia:{name:'Bancolombia',     logo:'logos/bancolombia.svg', color:'#fdda24'},
+  davivienda: {name:'Davivienda',      logo:'logos/davivienda.svg',  color:'#ed1c27'},
+  nu:         {name:'Nu',              logo:'logos/nu.svg',          color:'#820ad1'},
+  nequi:      {name:'Nequi',           logo:'logos/nequi.svg',       color:'#da0081'},
+  rappipay:   {name:'RappiPay',        logo:'logos/rappi.svg',       color:'#ff441f'},
+  bogota:     {name:'Banco de Bogotá', logo:'logos/bogota.svg',      color:'#0d2f6e'},
+  bbva:       {name:'BBVA',            logo:'logos/bbva.svg',        color:'#072146'},
+  occidente:  {name:'Banco de Occidente', logo:'logos/occidente.svg', color:'#0057a4'},
+  avvillas:   {name:'Banco AV Villas', logo:'logos/avvillas.svg',    color:'#e4002b'},
+  itau:       {name:'Itaú',            logo:'logos/itau.svg',        color:'#ec7000'},
+  falabella:  {name:'Banco Falabella', logo:'logos/falabella.svg',   color:'#00a650'},
+  bancow:     {name:'Banco W',         logo:'logos/bancow.svg',      color:'#00a19a'},
+  lulo:       {name:'Lulobank',        logo:'logos/lulo.png',        color:'#c8f031'},
+  citibank:   {name:'Citibank',        logo:'logos/citibank.svg',    color:'#003b70'},
+  revolut:    {name:'Revolut',         logo:'logos/revolut.svg',     color:'#191c1f'},
+  addi:       {name:'Addi',            logo:'logos/addi.svg',        color:'#0049ff'},
+  daviplata:  {name:'Daviplata',       logo:'logos/daviplata.png',   color:'#ed1c27'},
+  otra:       {name:'Otra entidad',    logo:null,                    color:'#8e8e93'},
 };
+/* "digital" ya no se ofrece al crear (es lo mismo que ahorros), pero se conserva para las cuentas que ya lo tienen */
 const ATYPES = {efectivo:'Efectivo', ahorros:'Cuenta de ahorros', digital:'Cuenta digital', credito:'Tarjeta de crédito'};
+const ATYPE_SHORT = {efectivo:'Efectivo', ahorros:'Ahorros', digital:'Digital', credito:'Tarjeta de crédito'};
+/* Entidades que se pueden elegir al crear una cuenta; Addi solo para tarjetas de crédito. Al editar se conserva la entidad que ya tenía. */
+const PICK = ['revolut','rappipay','nu','nequi','lulo','itau','davivienda','daviplata','citibank','bbva','bancolombia','bancow','falabella','occidente','bogota','avvillas','addi'];
+const entitiesFor = (type, cur) => {
+  if (type === 'efectivo') return ['efectivo'];
+  const l = PICK.filter(k => k !== 'addi' || type === 'credito');
+  if (cur && cur !== 'efectivo' && ENTITIES[cur] && !l.includes(cur)) l.push(cur);
+  return l;
+};
+/* Nombre automático: el de la entidad; si ya existe, "Entidad Ahorros"; si también existe, con número */
+const autoName = (entity, entityName, type, taken) => {
+  const base = entity === 'efectivo' ? 'Efectivo' : entity === 'otra' ? (entityName || 'Otra entidad') : (ENTITIES[entity] || ENTITIES.otra).name;
+  const low = taken.map(x => String(x).trim().toLowerCase()), free = n => !low.includes(n.toLowerCase());
+  const tries = [base, entity === 'efectivo' ? '' : base + ' ' + ATYPE_SHORT[type]].filter(Boolean);
+  for (const t of tries) if (free(t)) return t;
+  for (let i = 2; ; i++){ const t = tries[tries.length - 1] + ' ' + i; if (free(t)) return t; }
+};
 const isCredit = a => a.type === 'credito';
 const entOf = a => ENTITIES[a.entity] || ENTITIES.otra;
 const entName = a => a.entity === 'otra' ? (a.entityName || 'Otra entidad') : entOf(a).name;
@@ -1408,12 +1525,13 @@ const FORMS = {
       {n:'desc', l:'Descripción', t:'text', ph:'Ej: Almuerzo, mercado…'},
       {n:'amount', l:'Monto', t:'money'},
       {n:'date', l:'Fecha', t:'date'},
-      {n:'cat', l:'Categoría', t:'select', opts:CATS.map(c => [c,c])},
+      {n:'cat', l:'Categoría', t:'select', rerender:true, opts:[...allCats().map(c => [c,c]), [NEW_CAT, '+ Nueva categoría…']]},
+      ...(v.cat === NEW_CAT ? [{n:'newCat', l:'Nombre de la nueva categoría', t:'text', ph:'Ej: Mascotas, Suscripciones…'}] : []),
       {n:'acc', l:'¿Cómo pagaste?', t:'acc', rerender:true, accs:spendAccs(v.acc), none: formCtx && formCtx.item && !formCtx.item.acc ? 'Sin cuenta (registro anterior)' : null},
       ...(isCardAcc(v.acc) ? [{n:'inst', l:'Número de cuotas', t:'num', ph:'1'}] : []),
       /* Fase 5: el gasto puede salir de un apartado de esa cuenta (baja la cuenta y el apartado, y se registra UN solo gasto) */
       ...(potsForSpend(v.acc, formCtx && formCtx.item && formCtx.item.id).length ? [{n:'pot', l:'¿Usar dinero apartado? (opcional)', t:'select', rerender:true, opts:[['', 'No: es dinero libre'], ...potsForSpend(v.acc, formCtx && formCtx.item && formCtx.item.id).map(p => [p.id, p.icon + ' ' + p.name + ' · ' + money(Math.max(0, potBalAt(p, '9999-12-31')) + linkedUse(formCtx && formCtx.item && formCtx.item.id, p))])]}] : [])],
-    defaults:() => ({desc:'', amount:'', date:dateDefault(), cat:'Personal', acc:'', inst:'', pot:''}),
+    defaults:() => ({desc:'', amount:'', date:dateDefault(), cat:'Personal', newCat:'', acc:'', inst:'', pot:''}),
     hint:v => { const a = S.accounts.find(x => x.id === v.acc); if (!a || !(v.amount > 0)) return '';
       const own = ownOf(formCtx.item, a.id), n = Math.max(1, Math.floor(v.inst || 1));
       return isCredit(a) ? `Deuda de ${a.name}: ${money(accInfo(a).debt - own + v.amount)} · cupo disponible: ${money(accInfo(a).avail + own - v.amount)}${n > 1 ? ` · ${n} cuotas de ≈ ${money(v.amount / n)}` : ''}`
@@ -1421,13 +1539,15 @@ const FORMS = {
     valid:v => {
       if (!v.desc.trim()) return 'Escribe una descripción.';
       if (!(v.amount > 0)) return 'Ingresa un monto mayor a 0.';
+      if (v.cat === NEW_CAT){ const nc = (v.newCat || '').trim(); if (!nc) return 'Escribe el nombre de la categoría.'; if (nc.length > 24) return 'El nombre de la categoría es muy largo (máximo 24 letras).'; if (catExists(nc)) return 'Ya existe una categoría con ese nombre.'; }
       if (!v.acc) return (formCtx.item && !formCtx.item.acc) || !S.accounts.some(a => !a.archived) ? true : 'Elige cómo pagaste.';
       if (isCardAcc(v.acc) && v.inst && !(Number.isInteger(v.inst) && v.inst >= 1 && v.inst <= 48)) return 'Las cuotas deben ser un número entre 1 y 48.';
       if (v.pot){ const p = S.pots.find(x => x.id === v.pot); if (!p || p.acc !== v.acc || isCardAcc(v.acc)) return 'Ese apartado no pertenece a la cuenta elegida.'; }
       return spendCheck(v.acc, v.date, v.amount, ownOf(formCtx.item, v.acc));
     },
     save:(v, c) => {
-      const d = {desc:v.desc.trim(), amount:v.amount, date:v.date, cat:v.cat}, id = c.item ? c.item.id : uid();
+      let cat = v.cat; if (cat === NEW_CAT){ cat = v.newCat.trim(); S.settings.cats = [...customCats(), cat]; }
+      const d = {desc:v.desc.trim(), amount:v.amount, date:v.date, cat}, id = c.item ? c.item.id : uid();
       if (v.acc) d.acc = v.acc;
       if (isCardAcc(v.acc)) d.inst = Math.max(1, Math.floor(v.inst || 1));
       unlinkExpense(id);
@@ -1782,21 +1902,20 @@ const FORMS = {
     fields:v => {
       const cr = v.type === 'credito';
       return [
-        {n:'type', l:'Tipo de producto', t:'select', rerender:true, locked:true, opts:Object.entries(ATYPES)},
-        {n:'entity', l:'Entidad', t:'select', rerender:true, opts:Object.entries(ENTITIES).map(([k, e]) => [k, e.name])},
-        ...(v.entity === 'otra' ? [{n:'entityName', l:'Nombre de la entidad', t:'text', ph:'Ej: Davivienda, Lulo…'}] : []),
-        {n:'name', l:'Nombre', t:'text', ph: cr ? 'Ej: Nu Crédito' : 'Ej: Nequi Ahorros'},
-        ...(cr ? [{n:'limit', l:'Cupo total', t:'money'}, {n:'opening', l:'Deuda actual', t:'money'},
+        {n:'type', l:'Tipo de producto', t:'select', rerender:true, locked:true, opts:Object.entries(ATYPES).filter(([k]) => k !== 'digital' || v.type === 'digital')},
+        ...(v.type === 'efectivo' ? [] : [{n:'entity', l:'Entidad', t:'select', rerender:true, opts:[['', 'Elige la entidad…'], ...entitiesFor(v.type, formCtx.item && formCtx.item.entity).map(k => [k, ENTITIES[k].name])]}]),
+        ...(v.entity === 'otra' ? [{n:'entityName', l:'Nombre de la entidad', t:'text', ph:'Ej: Cooperativa, fondo de empleados…'}] : []),
+        ...(cr ? [{n:'name', l:'Nombre de la tarjeta (opcional)', t:'text', ph:'Ej: RappiCard, Nu Crédito…'}, {n:'limit', l:'Cupo total', t:'money'}, {n:'opening', l:'Deuda actual', t:'money'},
                   {n:'cutDay', l:'Día de corte', t:'num', ph:'1 – 31'}, {n:'dueDay', l:'Día límite de pago', t:'num', ph:'1 – 31'}]
               : [{n:'opening', l:'Saldo actual', t:'money'}]),
         {n:'since', l: cr ? 'Fecha de esa deuda (al empezar el día)' : 'Fecha de ese saldo (al empezar el día)', t:'date'},
         {n:'desc', l:'Descripción (opcional)', t:'text'}];
     },
-    defaults:x => { const p = x.prefill || ['', 'otra', 'ahorros']; return {name:p[0], entity:p[1], type:p[2], entityName:'', opening:'', since:todayStr, limit:'', cutDay:'', dueDay:'', desc:''}; },
+    defaults:x => { const p = x.prefill || ['', '', 'ahorros']; return {name:p[0], entity:p[1], type:p[2], entityName:'', opening:'', since:todayStr, limit:'', cutDay:'', dueDay:'', desc:''}; },
     hint:v => v.type === 'credito' && v.limit > 0 ? `Cupo disponible: ${money(v.limit - (v.opening || 0))}` : '',
     valid:v => {
-      const nm = v.name.trim(), dup = S.accounts.some(a => a.name.trim().toLowerCase() === nm.toLowerCase() && (!formCtx.item || a.id !== formCtx.item.id));
-      if (!nm) return 'Escribe un nombre.';
+      const nm = v.type === 'credito' ? v.name.trim() : '', dup = nm && S.accounts.some(a => a.name.trim().toLowerCase() === nm.toLowerCase() && (!formCtx.item || a.id !== formCtx.item.id));
+      if (v.type !== 'efectivo' && !v.entity) return 'Elige la entidad.';
       if (dup) return 'Ya tienes un producto con ese nombre.';
       if (v.entity === 'otra' && !v.entityName.trim()) return 'Escribe el nombre de la entidad.';
       if (!v.since) return 'Indica la fecha del saldo.';
@@ -1814,7 +1933,9 @@ const FORMS = {
     },
     save:(v, c) => {
       const cr = v.type === 'credito';
-      const data = {name:v.name.trim(), entity:v.entity, entityName:v.entity === 'otra' ? v.entityName.trim() : '', opening:v.opening || 0, since:v.since, desc:v.desc.trim(),
+      const ent = v.type === 'efectivo' ? 'efectivo' : v.entity, typed = cr ? v.name.trim() : '', it0 = c.item, keep = !!it0 && it0.entity === ent && it0.type === v.type;
+      const name = typed || (keep ? it0.name : autoName(ent, (v.entityName || '').trim(), v.type, S.accounts.filter(a => !it0 || a.id !== it0.id).map(a => a.name)));
+      const data = {name, entity:ent, entityName:ent === 'otra' ? v.entityName.trim() : '', opening:v.opening || 0, since:v.since, desc:v.desc.trim(),
                     limit:cr ? v.limit : 0, cutDay:cr ? v.cutDay : 0, dueDay:cr ? v.dueDay : 0};
       if (c.item) Object.assign(c.item, data);
       else S.accounts.push({id:uid(), type:v.type, ...data, created:todayStr, archived:false});
@@ -1907,7 +2028,7 @@ function fieldHTML(f, val){
     return `<label>${esc(f.l)}${f.pick ? `<span class="inwrap">${inp}${payPickHTML(f.pick)}</span>` : inp}</label>`;
   }
   if (f.t === 'num') return `<label>${esc(f.l)}<input name="${f.n}" type="number" min="0" step="${f.step || 1}" inputmode="decimal" placeholder="${esc(f.ph || '')}" value="${val ? esc(val) : ''}"></label>`;
-  if (f.t === 'date') return `<label>${esc(f.l)}<input name="${f.n}" type="date" value="${esc(val)}"></label>`;
+  if (f.t === 'date') return `<label>${esc(f.l)}<input type="hidden" name="${f.n}" value="${esc(val)}">${dpBtn(`data-n="${f.n}"`, val, 'Elegir fecha')}</label>`;
   /* Selector de cuenta con logo (reutilizable para "¿Cómo pagaste?" y cuentas receptoras) */
   if (f.t === 'acc'){
     const rr = f.rerender ? ' data-rr="1"' : '';
@@ -1944,7 +2065,7 @@ function paint(first){
   form.addEventListener('change', e => { if (e.target.dataset.rerender !== undefined){ c.vals = collect(); paint(); } });
   form.addEventListener('submit', e => { e.preventDefault(); submitForm(); });
   upd();
-  if (first){ const el = form.querySelector('input:not([type=date]),select:not(:disabled)'); setTimeout(() => el && el.focus(), 60); }
+  if (first){ const el = form.querySelector('input:not([type=hidden]),select:not(:disabled)'); setTimeout(() => el && el.focus(), 60); }
 }
 function openForm(kind, id, extra){
   const def = FORMS[kind]; extra = extra || {};
@@ -2003,7 +2124,7 @@ const NAV = [
     ['datos','Datos y respaldos','<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/>'],
     ['admin','Administración','<path d="M12 3l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/>']]],
 ];
-const TITLES = {perfil:'Mi perfil', datos:'Datos y respaldos', admin:'Administración', resumen:'Resumen', patrimonio:'Patrimonio', cuentas:'Cuentas y tarjetas', salario:'Ingresos fijos', repartidor:'Repartidor', extras:'Dinero extra', gastos:'Gastos', fijos:'Gastos fijos', prestamos:'Préstamos', metas:'Metas', bolsillos:'Bolsillos', inversiones:'Inversiones'};
+const TITLES = {reportes:'Reportes', perfil:'Mi perfil', datos:'Datos y respaldos', admin:'Administración', resumen:'Resumen', patrimonio:'Patrimonio', cuentas:'Cuentas y tarjetas', salario:'Ingresos fijos', repartidor:'Repartidor', extras:'Dinero extra', gastos:'Gastos', fijos:'Gastos fijos', prestamos:'Préstamos', metas:'Metas', bolsillos:'Bolsillos', inversiones:'Inversiones'};
 
 const kpi = (l, v, s, cls) => `<div class="card kpi"><div class="l">${l}</div><div class="v ${cls||''}">${v}</div>${s ? `<div class="s">${s}</div>` : ''}</div>`;
 const emptyBox = (t, s) => `<div class="empty"><b>${t}</b>${s}</div>`;
@@ -2058,7 +2179,7 @@ function movesCard(k){
     ${sel('ent', 'Entidad', usedE.map(e => [e, (ENTITIES[e] || ENTITIES.otra).name]))}
     ${sel('cat', 'Categoría', [...new Set(all.map(m => m.cat))].sort().map(c => [c, c]))}
     ${sel('ty', 'Tipo', Object.entries(MTYPES))}
-    <label class="mfl">Desde<input type="date" data-mf="from" value="${esc(f.from)}"></label><label class="mfl">Hasta<input type="date" data-mf="to" value="${esc(f.to)}"></label>
+    <label class="mfl">Desde${dpBtn('data-mf="from"', f.from, 'Cualquiera')}</label><label class="mfl">Hasta${dpBtn('data-mf="to"', f.to, 'Cualquiera')}</label>
     ${Object.values(f).some(Boolean) ? '<button class="btn btn-soft btn-sm" data-a="mfclear">Quitar filtros</button>' : ''}</div>`;
   /* El logo de la entidad va una sola vez, junto al nombre de la cuenta o tarjeta */
   const row = m => `<tr><td class="c-main">${esc(m.t)}<div class="muted" style="font-size:12px">${dShort(m.d)} · ${MTYPES[m.ty]}${m.cat !== MTYPES[m.ty] ? ' · ' + esc(m.cat) : ''}</div></td>
@@ -2081,8 +2202,8 @@ function cardsCard(){
   return `<div class="card"><h3>Tarjetas de crédito <a href="#" data-a="nav" data-v="cuentas" style="color:var(--accent);font-size:13px;text-decoration:none">Ver detalle</a></h3>${rows}
     <div class="kv"><span>Deuda total</span><b class="${T.debt > 0 ? 'neg' : ''}">${money(T.debt)}</b></div><div class="kv"><span>Cupo disponible</span><b>${money(T.avail)}</b></div></div>`;
 }
-function vResumen(){
-  const k = ui.month, D = dashboard(k), s = D.s, nw = D.nw, ini = D.ini, fin = D.disp;
+function reportParts(k, D){
+  const s = D.s, nw = D.nw;
   const hist = []; for (let i = 5; i >= 0; i--) hist.push(shift(k, -i));
   const hs = hist.map(stats);
   const egress = [
@@ -2091,14 +2212,53 @@ function vResumen(){
     {label:'Préstamos', value:s.loanT, color:'#0a84ff'},
     ...(s.chgT ? [{label:'Cargos de tarjetas', value:s.chgT, color:'#af52de'}] : [])];
   const incomeBars = [...(modOn('repartidor') ? [{label:'Repartidor (neto)', value:s.net, color:'#30b455'}] : []), ...SOURCES.map(x => ({label:x[1], value:sum(s.ex.filter(e => e.type === x[0])), color:x[3]}))];
+  const flowCls = s.flow > 0 ? 'pos' : s.flow < 0 ? 'neg' : '';
+  const accFlow = s.income - s.out;
+  return { flow:`
+  <div class="grid g3">
+    <div class="card kpi big"><div class="l" title="Repartidor (ganancias − costos operativos) + salario recibido + trabajo independiente + otros ingresos. Los pagos programados sin confirmar no cuentan. No incluye retiros de ahorro ni de inversión.">Ingresos del mes</div><div class="v ${s.income > 0 ? 'pos' : ''}">${money(s.income)}</div>${cmpHTML(D.incCmp, true)}
+      ${miniRows(modOn('repartidor') ? [['Repartidor (neto)', money(s.net)], ['Salario, independiente y otros', money(s.extrasT)]] : [['Salario, independiente y otros', money(s.income)]])}</div>
+    <div class="card kpi big"><div class="l" title="Gastos + gastos fijos marcados como pagados + pagos de préstamos. No incluye aportes a ahorro ni a inversión.">Gastos del mes</div><div class="v ${s.out > 0 ? 'neg' : ''}">${money(s.out)}</div>${cmpHTML(D.expCmp, false)}
+      ${miniRows([['Gastos', money(s.expT)], ['Fijos pagados', money(s.fixedT)], ['Pagos de préstamos', money(s.loanT)], ...(s.chgT ? [['Cargos de tarjetas', money(s.chgT)]] : [])])}</div>
+    ${D.acc ? `<div class="card kpi big"><div class="l" title="Ingresos − gastos del mes. Las compras con tarjeta ya cuentan como gasto; pagar la tarjeta, transferir o apartar no son gastos.">Resultado del mes</div><div class="v ${accFlow > 0 ? 'pos' : accFlow < 0 ? 'neg' : ''}">${sgn(accFlow)}${money(Math.abs(accFlow))}</div><div class="cmp muted">Ingresos − gastos</div>
+      ${miniRows([['Ingresos', money(s.income)], ['Gastos', '− ' + money(s.out).replace('− ', '')], ...(s.ccPayT ? [['Pagos de tarjetas (no son gasto)', money(s.ccPayT)]] : [])])}</div>`
+    : `<div class="card kpi big"><div class="l" title="Ingresos − gastos − ahorro e inversión neto. Es la variación del saldo disponible en el mes.">Flujo neto mensual</div><div class="v ${flowCls}">${sgn(s.flow)}${money(Math.abs(s.flow))}</div><div class="cmp muted">Variación del saldo disponible</div>
+      ${miniRows([['Ingresos', money(s.income)], ['Gastos', '− ' + money(s.out).replace('− ', '')], ...(s.cardT ? [['Pagado con tarjeta', '+ ' + money(s.cardT)]] : []), ...(s.ccPayT ? [['Pagos de tarjetas', '− ' + money(s.ccPayT)]] : []), [s.alloc < 0 ? 'Retiros netos de ahorro e inversión' : 'Ahorro e inversión (neto)', (s.alloc < 0 ? '+ ' : '− ') + money(Math.abs(s.alloc))]])}</div>`}
+  </div>
+`, rest:`
+  <div class="grid g2">
+    <div class="card"><h3>Ingresos vs egresos <span>Últimos 6 meses</span></h3>
+      ${barChart({labels:hist.map(m => monthName(m,true)), series:[{name:'Ingresos', color:'#30b455', values:hs.map(x => x.income)},{name:'Egresos', color:'#ff5a52', values:hs.map(x => x.out)}], h:230})}
+      <div class="key"><span><i style="background:#30b455"></i>Ingresos</span><span><i style="background:#ff5a52"></i>Egresos</span></div></div>
+    <div class="card"><h3>Distribución de egresos <span>${esc(monthName(k))}</span></h3>${donut(egress, money(s.out).replace('$ ','$'), 'egresos')}</div>
+  </div>
+  <div class="grid g2">
+    <div class="card"><h3>¿De dónde viene el dinero?</h3>${hbars(incomeBars)}</div>
+    ${!modOn('patrimonio') ? '' : `<div class="card"><h3>Patrimonio neto <span>referencia · al cierre de ${esc(monthName(k, true))}</span></h3>
+      <div class="nwbig ${nw.total < 0 ? 'neg' : ''}">${money(nw.total)}</div>
+      ${D.acc ? `<div class="kv"><span>Saldo real en cuentas${nw.reserved ? ` (incluye ${money(nw.reserved)} apartados)` : ''}</span><b>${money(nw.cash)}</b></div>
+      <div class="kv"><span>Ahorros fuera de cuentas</span><b>${money(nw.potsExt)}</b></div>`
+      : `<div class="kv"><span>Saldo disponible</span><b>${money(nw.disp)}</b></div>
+      <div class="kv"><span>En metas y bolsillos</span><b>${money(nw.pots)}</b></div>`}
+      <div class="kv"><span>En inversiones</span><b>${money(nw.inv)}</b></div>
+      <div class="kv"><span>Deuda (capital pendiente)</span><b class="neg">${nw.debt ? '− ' + money(nw.debt).replace('− ','') : money(0)}</b></div>
+      ${nw.cards ? `<div class="kv"><span>Deuda de tarjetas</span><b class="neg">− ${money(nw.cards).replace('− ','')}</b></div>` : ''}
+      <p class="note" style="margin:10px 0 0">${D.acc ? 'Lo apartado ya está dentro del saldo de cada cuenta: no se suma dos veces.' : 'Suma ahorros e inversiones al efectivo solo para medir tu patrimonio; no es dinero disponible.'}${D.inv.nNoVal || D.inv.nStale || D.inv.trmAssumed ? ' Algunas valoraciones están sin registrar o desactualizadas.' : ''} <a href="#" data-a="nav" data-v="patrimonio" style="color:var(--accent);font-weight:600;text-decoration:none;white-space:nowrap">Ver detalle</a></p></div>`}
+  </div>
+` };
+}
+function vReportes(){
+  const k = ui.month, D = dashboard(k), RP = reportParts(k, D);
+  return RP.flow + RP.rest;
+}
+function vResumen(){
+  const k = ui.month, D = dashboard(k), s = D.s, nw = D.nw, ini = D.ini, fin = D.disp;
   /* Movimientos del mes: ahora en movesCard (Fase 7), con cuenta, logo y filtros */
   const srcLabel = ini.src === 'manual' ? 'Definido por ti' : ini.src === 'carry' ? 'Viene del mes anterior' : 'Empiezas en $ 0';
   const hr = (l, v) => `<div class="hrow"><span>${l}</span><b>${v}</b></div>`;
   const showProj = D.pendFixedN > 0 && k >= todayKey;
 
-  const alerts = D.alerts.length ? `<div class="alerts">${D.alerts.map(a => `<div class="alert ${a.lvl}"><span class="ai">${a.i}</span><span class="at">${a.t}</span>${a.link ? `<a href="#" data-a="${a.link[1]}"${a.link[2] ? ` data-v="${a.link[2]}"` : ''}>${a.link[0]}</a>` : ''}</div>`).join('')}</div>` : '';
 
-  const flowCls = s.flow > 0 ? 'pos' : s.flow < 0 ? 'neg' : '';
   const emptyCard = (label, txt, def, link) => `<div class="card kpi"><div class="l" title="${esc(def)}">${label}</div><div class="v dim">—</div><div class="nodata">${txt}${link ? ` <a href="#" data-a="nav" data-v="${link[1]}">${link[0]}</a>` : ''}</div></div>`;
 
   const debtCard = !D.debt.has ? emptyCard('Deudas pendientes', 'Sin datos suficientes: no hay préstamos registrados.', 'Capital pendiente de todos los préstamos registrados, sin intereses futuros.', ['Agregar préstamo','prestamos'])
@@ -2146,64 +2306,20 @@ function vResumen(){
     ${modOn('prestamos') ? kpi('Deuda de préstamos', money(nw.debt), 'Capital pendiente', nw.debt > 0 ? 'neg' : '') : ''}
     ${kpi('Próximos pagos', cur ? money(P0.total) : '—', cur ? `${P0.items.filter(p => !p.inc).length} en ${UPCOMING_DAYS} días${P0.incoming ? ' · ingresos esperados ' + money(P0.incoming) : ''}` : 'Solo para el mes en curso')}
   </div>`;
-  const accFlow = s.income - s.out;
+  const RP = reportParts(k, D), wide = !mob();
   return `
   ${D.acc ? accHero : legacyHero}
-  ${alerts}
-  ${accKpis}
-  <div class="grid g3">
-    <div class="card kpi big"><div class="l" title="Repartidor (ganancias − costos operativos) + salario recibido + trabajo independiente + otros ingresos. Los pagos programados sin confirmar no cuentan. No incluye retiros de ahorro ni de inversión.">Ingresos del mes</div><div class="v ${s.income > 0 ? 'pos' : ''}">${money(s.income)}</div>${cmpHTML(D.incCmp, true)}
-      ${miniRows(modOn('repartidor') ? [['Repartidor (neto)', money(s.net)], ['Salario, independiente y otros', money(s.extrasT)]] : [['Salario, independiente y otros', money(s.income)]])}</div>
-    <div class="card kpi big"><div class="l" title="Gastos + gastos fijos marcados como pagados + pagos de préstamos. No incluye aportes a ahorro ni a inversión.">Gastos del mes</div><div class="v ${s.out > 0 ? 'neg' : ''}">${money(s.out)}</div>${cmpHTML(D.expCmp, false)}
-      ${miniRows([['Gastos', money(s.expT)], ['Fijos pagados', money(s.fixedT)], ['Pagos de préstamos', money(s.loanT)], ...(s.chgT ? [['Cargos de tarjetas', money(s.chgT)]] : [])])}</div>
-    ${D.acc ? `<div class="card kpi big"><div class="l" title="Ingresos − gastos del mes. Las compras con tarjeta ya cuentan como gasto; pagar la tarjeta, transferir o apartar no son gastos.">Resultado del mes</div><div class="v ${accFlow > 0 ? 'pos' : accFlow < 0 ? 'neg' : ''}">${sgn(accFlow)}${money(Math.abs(accFlow))}</div><div class="cmp muted">Ingresos − gastos</div>
-      ${miniRows([['Ingresos', money(s.income)], ['Gastos', '− ' + money(s.out).replace('− ', '')], ...(s.ccPayT ? [['Pagos de tarjetas (no son gasto)', money(s.ccPayT)]] : [])])}</div>`
-    : `<div class="card kpi big"><div class="l" title="Ingresos − gastos − ahorro e inversión neto. Es la variación del saldo disponible en el mes.">Flujo neto mensual</div><div class="v ${flowCls}">${sgn(s.flow)}${money(Math.abs(s.flow))}</div><div class="cmp muted">Variación del saldo disponible</div>
-      ${miniRows([['Ingresos', money(s.income)], ['Gastos', '− ' + money(s.out).replace('− ', '')], ...(s.cardT ? [['Pagado con tarjeta', '+ ' + money(s.cardT)]] : []), ...(s.ccPayT ? [['Pagos de tarjetas', '− ' + money(s.ccPayT)]] : []), [s.alloc < 0 ? 'Retiros netos de ahorro e inversión' : 'Ahorro e inversión (neto)', (s.alloc < 0 ? '+ ' : '− ') + money(Math.abs(s.alloc))]])}</div>`}
-  </div>
-  <div class="sec-head"><h3>${D.acc ? 'Deudas, ahorros e inversiones' : 'Fuera del efectivo'}</h3><span class="note">${D.acc ? 'Los ahorros con cuenta ya están dentro del saldo real de esa cuenta' : 'No forman parte del saldo disponible'}</span></div>
-  <div class="grid g3">${modOn('prestamos') ? debtCard : ''}${modOn('metas') || modOn('bolsillos') ? savCard : ''}${modOn('inversiones') ? invCard2 : ''}</div>
+  ${wide ? accKpis : ''}
+  ${wide ? RP.flow : ''}
+  ${wide ? `<div class="sec-head"><h3>${D.acc ? 'Deudas, ahorros e inversiones' : 'Fuera del efectivo'}</h3><span class="note">${D.acc ? 'Los ahorros con cuenta ya están dentro del saldo real de esa cuenta' : 'No forman parte del saldo disponible'}</span></div>
+  <div class="grid g3">${modOn('prestamos') ? debtCard : ''}${modOn('metas') || modOn('bolsillos') ? savCard : ''}${modOn('inversiones') ? invCard2 : ''}</div>` : ''}
   <div class="grid g2">
     <div class="card"><h3>Próximos pagos <span>${payTitle}</span></h3>${payBody}${undatedNote}${P.loansNoDay ? `<p class="note" style="margin:10px 0 0">${P.loansNoDay} préstamo(s) sin día de pago: agrégalo en Préstamos para verlo aquí.</p>` : ''}</div>
-    ${cardsCard() || `<div class="card"><h3>Tarjetas de crédito</h3>${emptyBox('Sin tarjetas registradas', 'Agrégalas en Cuentas y tarjetas para ver aquí su deuda, cortes y pagos.')}</div>`}
+    ${wide ? (cardsCard() || `<div class="card"><h3>Tarjetas de crédito</h3>${emptyBox('Sin tarjetas registradas', 'Agrégalas en Cuentas y tarjetas para ver aquí su deuda, cortes y pagos.')}</div>`) : ''}
   </div>
-  ${movesCard(k)}
-  ${D.acc ? `<details class="card" style="margin-bottom:16px"><summary>Saldo disponible (método anterior) · ${money(fin)}</summary><div class="body"><p class="note" style="margin-top:0">Se conserva como referencia: saldo inicial + ingresos − gastos ± tarjetas − ahorro e inversión. Con cuentas, tu dinero real es el saldo de cada cuenta.</p>${legacyHero}</div></details>` : ''}
-  <div class="grid g2">
-    <div class="card"><h3>Ingresos vs egresos <span>Últimos 6 meses</span></h3>
-      ${barChart({labels:hist.map(m => monthName(m,true)), series:[{name:'Ingresos', color:'#30b455', values:hs.map(x => x.income)},{name:'Egresos', color:'#ff5a52', values:hs.map(x => x.out)}], h:230})}
-      <div class="key"><span><i style="background:#30b455"></i>Ingresos</span><span><i style="background:#ff5a52"></i>Egresos</span></div></div>
-    <div class="card"><h3>Distribución de egresos <span>${esc(monthName(k))}</span></h3>${donut(egress, money(s.out).replace('$ ','$'), 'egresos')}</div>
-  </div>
-  <div class="grid g2">
-    <div class="card"><h3>¿De dónde viene el dinero?</h3>${hbars(incomeBars)}</div>
-    ${!modOn('patrimonio') ? '' : `<div class="card"><h3>Patrimonio neto <span>referencia · al cierre de ${esc(monthName(k, true))}</span></h3>
-      <div class="nwbig ${nw.total < 0 ? 'neg' : ''}">${money(nw.total)}</div>
-      ${D.acc ? `<div class="kv"><span>Saldo real en cuentas${nw.reserved ? ` (incluye ${money(nw.reserved)} apartados)` : ''}</span><b>${money(nw.cash)}</b></div>
-      <div class="kv"><span>Ahorros fuera de cuentas</span><b>${money(nw.potsExt)}</b></div>`
-      : `<div class="kv"><span>Saldo disponible</span><b>${money(nw.disp)}</b></div>
-      <div class="kv"><span>En metas y bolsillos</span><b>${money(nw.pots)}</b></div>`}
-      <div class="kv"><span>En inversiones</span><b>${money(nw.inv)}</b></div>
-      <div class="kv"><span>Deuda (capital pendiente)</span><b class="neg">${nw.debt ? '− ' + money(nw.debt).replace('− ','') : money(0)}</b></div>
-      ${nw.cards ? `<div class="kv"><span>Deuda de tarjetas</span><b class="neg">− ${money(nw.cards).replace('− ','')}</b></div>` : ''}
-      <p class="note" style="margin:10px 0 0">${D.acc ? 'Lo apartado ya está dentro del saldo de cada cuenta: no se suma dos veces.' : 'Suma ahorros e inversiones al efectivo solo para medir tu patrimonio; no es dinero disponible.'}${D.inv.nNoVal || D.inv.nStale || D.inv.trmAssumed ? ' Algunas valoraciones están sin registrar o desactualizadas.' : ''} <a href="#" data-a="nav" data-v="patrimonio" style="color:var(--accent);font-weight:600;text-decoration:none;white-space:nowrap">Ver detalle</a></p></div>`}
-  </div>
-  <details class="card"><summary>Cómo se calcula cada indicador</summary><div class="body"><ul>
-    ${D.acc ? `<li><b>Saldo real:</b> suma de los saldos de tus cuentas y efectivo (no incluye tarjetas). <b>Reservado:</b> lo apartado en metas y bolsillos con cuenta; sigue en la cuenta. <b>Dinero libre</b> = saldo real − reservado.</li>
-    <li><b>Comprometido sin reservar:</b> extractos de tarjeta, cuotas de préstamo con día de pago y gastos fijos que vencen en ${UPCOMING_DAYS} días y no están pagados, menos lo que ya tienes apartado en el bolsillo de cada tarjeta. Un fijo que pagas con tarjeta no se cuenta: no saca efectivo ahora. <b>Liquidez disponible</b> = dinero libre − comprometido sin reservar.</li>
-    <li><b>Deuda:</b> lo que debes a tarjetas (incluye cuotas por facturar) y el capital pendiente de préstamos. <b>Patrimonio neto</b> = saldo real + ahorros fuera de cuentas + inversiones − deudas.</li>
-    <li><b>Cargos de tarjetas:</b> intereses, cuota de manejo, seguros y ajustes que ingresas en un extracto; cuentan como gasto del mes del corte.</li>` : ''}
-    <li><b>Saldo disponible${D.acc ? ' (método anterior)' : ''}:</b> saldo inicial + ingresos − gastos − ahorro e inversión neto. Es el efectivo registrado al cierre del mes (o hasta hoy, si es el mes en curso).</li>
-    <li><b>Ingresos:</b> repartidor (ganancias − gasolina − rodamientos − otros costos operativos) + salario confirmado como recibido + trabajo independiente + otros ingresos. Un pago de salario programado no cuenta hasta que lo confirmas. Retirar de un ahorro o inversión no cuenta como ingreso.</li>
-    <li><b>Gastos:</b> gastos + gastos fijos marcados como pagados + pagos de préstamos (capital, intereses y seguro). Aportar a ahorro o inversión no es un gasto.</li>
-    <li><b>Flujo neto mensual:</b> ingresos − gastos − ahorro e inversión neto (aportes − retiros). Es lo que cambió tu saldo disponible en el mes.</li>
-    <li><b>Tarjetas de crédito:</b> una compra con tarjeta cuenta como gasto del mes, pero no baja tu saldo disponible: sube la deuda de la tarjeta. El saldo baja cuando pagas la tarjeta, y ese pago no es un gasto nuevo.</li>
-    <li><b>Comparación:</b> contra el mes anterior, solo si ese mes tiene movimientos registrados. En el mes en curso se compara con el mes anterior completo.</li>
-    <li><b>Deudas pendientes:</b> capital pendiente de todos los préstamos registrados, sin intereses futuros.</li>
-    <li><b>Ahorros:</b> saldo de metas y bolsillos al cierre del mes. <b>Inversiones:</b> valor registrado al cierre del mes (CDT según su tasa y plazo; el resto según el último valor que actualizaste o lo aportado).</li>
-    <li><b>Próximos pagos:</b> gastos fijos con día de pago y sin marcar como pagados; en el mes en curso también extractos de tarjeta pendientes, cuotas de préstamos con día de pago (sin un pago de cuota registrado en ese mes) y, aparte, el salario esperado. Nada se da por pagado solo porque llegó la fecha.</li>
-    <li><b>Alertas:</b> saldo negativo; pagos fijos vencidos o que vencen en 3 días; pagos de los próximos ${UPCOMING_DAYS} días mayores al saldo; gastos mayores que los ingresos; gastos ${Math.round(ALERT_EXP_GROWTH * 100)}% o más sobre el mes anterior.</li>
-  </ul></div></details>`;
+  ${wide ? movesCard(k) : ''}
+  ${D.acc && wide ? `<details class="card" style="margin-bottom:16px"><summary>Saldo disponible (método anterior) · ${money(fin)}</summary><div class="body"><p class="note" style="margin-top:0">Se conserva como referencia: saldo inicial + ingresos − gastos ± tarjetas − ahorro e inversión. Con cuentas, tu dinero real es el saldo de cada cuenta.</p>${legacyHero}</div></details>` : ''}
+  ${wide ? RP.rest : ''}`;
 }
 
 function vRepartidor(){
@@ -2254,7 +2370,7 @@ function vGastos(){
   return `
   <div class="grid g2">
     ${kpi('Total gastos', money(s.expT), `${s.gx.length} gasto(s) este mes` + (s.cardT ? ` · ${money(sum(s.gx.filter(x => isCardAcc(x.acc))))} con tarjeta` : ''), 'neg')}
-    <div class="card"><h3>Por categoría</h3>${hbars(CATS.map((c,i) => ({label:c, value:sum(s.gx.filter(g => g.cat === c)), color:CAT_COL[i]})))}</div>
+    <div class="card"><h3>Por categoría</h3>${hbars(allCats().map((c,i) => ({label:c, value:sum(s.gx.filter(g => g.cat === c)), color:catCols()[i]})))}</div>
   </div>
   <div class="card"><h3>Gastos <button class="btn btn-primary btn-sm" data-a="add" data-k="expenses">+ Nuevo gasto</button></h3>
   ${rows.length ? `<table class="ltab"><thead><tr><th>Fecha</th><th>Descripción</th><th>Categoría</th><th>Medio de pago</th><th class="r">Monto</th><th></th></tr></thead><tbody>
@@ -2553,22 +2669,7 @@ function vPatrimonio(){
     <div class="card"><h3>¿De qué está hecho tu patrimonio? <span>Activos</span></h3>${assetItems.length ? donut(assetItems, money(sum(assetItems, x => x.value)).replace('$ ', '$'), 'en activos') : emptyBox('Sin activos positivos', 'Aún no hay efectivo, ahorros ni inversiones con saldo.')}
       ${cashV < 0 ? '<p class="note" style="margin:10px 0 0">Tu efectivo es negativo: no aparece en el gráfico, pero sí se resta del patrimonio.</p>' : ''}</div>
   </div>
-  ${A && nw.reserved > 0 ? `<div class="card" style="margin-bottom:16px"><h3>Dinero apartado <span>ya está dentro del saldo de tus cuentas</span></h3><div class="grid g3" style="margin:0">${Object.entries(CLS).map(([k, x]) => `<div><div class="muted" style="font-size:12.5px">${esc(x[0])}</div><div class="nwbig" style="font-size:22px;margin:4px 0">${money(sum(S.pots.filter(p => potAccOf(p) && potCls(p) === k), p => potBalAt(p, asOf)))}</div><div class="note">${esc(x[1])}</div></div>`).join('')}</div><p class="note" style="margin:12px 0 0">Los apartados organizan dinero que ya cuentas una vez en tus cuentas: crearlos no sube ni baja tu patrimonio. Un apartado llamado “Moto” sigue siendo efectivo hasta que realmente lo gastes; solo entonces sale de tus cuentas.</p></div>` : ''}
-  <div class="card" style="margin-bottom:16px"><h3>Inversiones: aportado vs. valor registrado <span>${cur ? 'A hoy' : 'Al cierre de ' + esc(monthName(k, true))}</span></h3>
-    ${PF.rows.length ? `<div style="overflow-x:auto"><table class="ptbl"><thead><tr><th>Inversión</th><th>Moneda original y tasa</th><th>Capital aportado</th><th>Valor registrado (COP)</th><th>Ganancia / pérdida</th><th>Realizada</th><th>Valor al</th></tr></thead><tbody>${body}${tot}</tbody></table></div>
-    <div class="grid g2" style="margin-top:14px">
-      <div><h5 style="margin:0 0 6px">Por tipo de inversión</h5>${PF.byType.length ? donut(PF.byType.map(x => ({label:x.label, value:x.value, color:x.color})), money(sum(PF.byType, x => x.value)).replace('$ ', '$'), 'invertido') : '<div class="empty">Sin inversiones activas</div>'}</div>
-      <div><h5 style="margin:0 0 6px">Por moneda</h5><div class="kv"><span>En pesos (COP)</span><b>${money(PF.value - PF.usdValue)}</b></div>${usdLine || '<div class="kv"><span>En dólares</span><b>—</b></div>'}</div></div>`
-    : emptyBox('Sin inversiones registradas', 'Agrega tus inversiones para ver su composición y rentabilidad.')}</div>
-  <details class="card"><summary>Fórmulas y límites de estos cálculos</summary><div class="body">
-    <ul><li><b>Patrimonio neto estimado</b> = ${A ? 'saldo real de tus cuentas (ya incluye lo apartado) + metas y bolsillos sin cuenta + valor registrado de inversiones − capital pendiente de préstamos − deuda de tarjetas. Antes de la fecha inicial de tus cuentas se usa el método anterior.' : 'efectivo + metas + bolsillos + valor registrado de inversiones − capital pendiente de préstamos − deuda de tarjetas.'}</li>
-    <li><b>Deudas:</b> solo el capital pendiente; los intereses y seguros futuros no se cuentan hasta que se paguen.</li>
-    <li><b>Ganancia total</b> = valor registrado + retirado − aportado. Un retiro solo devuelve capital: no suma como rendimiento.</li>
-    <li><b>Realizada / no realizada</b> (costo promedio): cada retiro saca del costo la fracción retirada del valor que tenía la posición. Realizada = retirado − costo sacado; no realizada = valor − costo restante. Solo se calcula si había una valoración antes de cada retiro (CDT y dólares se consideran valorados). En una posición cerrada todo el resultado es realizado.</li>
-    <li><b>Sin valoración:</b> la inversión se cuenta al capital aportado neto y no tiene rentabilidad calculable. La app no consulta precios: todo valor manual es el que registraste y se marca como desactualizado después de ${STALE_DAYS} días.</li>
-    <li><b>CDT:</b> el valor es un estimado con la tasa que registraste (interés compuesto hasta hoy), no una cotización.</li>
-    <li><b>Dólares:</b> valor = dólares × TRM manual. Si no hay TRM se usa tu tasa de compra y no se calcula ganancia. La TRM es única (no hay histórico por fecha), así que en meses pasados se usa la actual.</li>
-    <li><b>Límites del historial:</b> no hay lotes ni comisiones; los retiros sin valoración previa y las valoraciones del mismo día de un movimiento se interpretan en el orden en que se registraron.</li></ul></div></details>`;
+  ${A && nw.reserved > 0 ? `<div class="card" style="margin-bottom:16px"><h3>Dinero apartado <span>ya está dentro del saldo de tus cuentas</span></h3><div class="grid g3" style="margin:0">${Object.entries(CLS).map(([k, x]) => `<div><div class="muted" style="font-size:12.5px">${esc(x[0])}</div><div class="nwbig" style="font-size:22px;margin:4px 0">${money(sum(S.pots.filter(p => potAccOf(p) && potCls(p) === k), p => potBalAt(p, asOf)))}</div><div class="note">${esc(x[1])}</div></div>`).join('')}</div><p class="note" style="margin:12px 0 0">Los apartados organizan dinero que ya cuentas una vez en tus cuentas: crearlos no sube ni baja tu patrimonio. Un apartado llamado “Moto” sigue siendo efectivo hasta que realmente lo gastes; solo entonces sale de tus cuentas.</p></div>` : ''}`;
 }
 
 /* ----- Inversiones ----- */
@@ -2681,19 +2782,19 @@ function logoHTML(a){
 }
 function accCard(a){
   const i = accInfo(a), cr = isCredit(a);
-  const head = `<div class="ah">${logoHTML(a)}<div class="at"><h4>${esc(a.name)}</h4><div class="sub">${esc(entName(a))} · ${ATYPES[a.type]}</div></div></div>`;
+  const sub = cr || a.type === 'efectivo' ? '' : `<div class="sub">${ATYPE_SHORT[a.type] || ''}</div>`;
+  const head = `<div class="ah">${logoHTML(a)}<div class="at"><h4>${esc(a.name)}</h4>${sub}</div><button class="ico-btn xbtn" data-a="del" data-k="accounts" data-id="${a.id}" aria-label="Eliminar ${esc(a.name)}" title="Eliminar">✕</button></div>`;
   const desc = (a.desc ? `<div class="note" style="margin-top:8px">${esc(a.desc)}</div>` : '') +
     `<div class="aact"><button class="ico-btn" data-a="edit" data-k="accounts" data-id="${a.id}">Editar</button>
-     <button class="ico-btn" data-a="accarch" data-id="${a.id}">${a.archived ? 'Restaurar' : 'Archivar'}</button>
-     <button class="ico-btn" data-a="del" data-k="accounts" data-id="${a.id}">Eliminar</button></div>`;
+     ${a.archived ? `<button class="ico-btn" data-a="accarch" data-id="${a.id}">Restaurar</button>` : ''}</div>`;
   if (!cr){ const r = reservedOf(a.id), fr = i.bal - r, ps = S.pots.filter(p => p.acc === a.id && potInfo(p).bal > 0);
     const res = r ? `<div class="meta"><div><span>Apartado</span><b>${money(r)}</b></div><div><span>Libre</span><b class="${fr < 0 ? 'neg' : 'pos'}">${money(fr)}</b></div></div>
       <div class="note" style="margin:-4px 0 4px">${ps.map(p => `${p.icon} ${esc(p.name)} ${money(potInfo(p).bal)}`).join(' · ')}</div>
       ${fr < 0 ? '<div class="pflag">Lo apartado supera el saldo real: libera parte de un apartado o revisa los movimientos.</div>' : ''}` : '';
-    return `<div class="card acc">${head}<div class="abal ${i.bal < 0 ? 'neg' : ''}">${money(i.bal)}</div><div class="asub">Saldo actual · desde ${dShort(a.since)}</div>${res}${desc}</div>`; }
+    return `<div class="card acc">${head}<div class="abal ${i.bal < 0 ? 'neg' : ''}">${money(i.bal)}</div>${res}${desc}</div>`; }
   const ci = ccInfo(a), L = ci.last;
   return `<div class="card acc ${ui.card === a.id ? 'sel' : ''}">${head}
-    <div class="abal ${i.debt > 0 ? 'neg' : ''}">${money(i.debt)}</div><div class="asub">Deuda actual</div>
+    <div class="abal ${i.debt > 0 ? 'neg' : ''}">${money(i.debt)}</div>
     <div class="plabel" style="margin-top:14px"><span>Cupo usado ${Math.round(i.used)}%</span><span>de ${money(i.limit)}</span></div>
     <div class="progress"><div style="width:${i.used}%"></div></div>
     <div class="meta"><div><span>Cupo disponible</span><b class="${i.avail < 0 ? 'neg' : 'pos'}">${money(i.avail)}</b></div>
@@ -2752,24 +2853,25 @@ function vCuentas(){
   const R = sum(S.accounts.filter(a => !isCredit(a)), a => reservedOf(a.id));
   return `
   <div class="grid g5">
-    ${kpi('Dinero en cuentas', money(T.money), `${T.nCash} cuenta(s), incluye efectivo`, T.money < 0 ? 'neg' : '')}
-    ${kpi('Dinero libre', money(T.money - R), R ? `Apartado en metas y bolsillos: ${money(R)}` : 'Nada apartado en cuentas', T.money - R < 0 ? 'neg' : '')}
-    ${kpi('Efectivo', money(T.efectivo), 'Dinero físico')}
-    ${kpi('Deuda de tarjetas', money(T.debt), `${T.nCards} tarjeta(s)`, T.debt > 0 ? 'neg' : '')}
-    ${kpi('Cupo disponible', money(T.avail), T.limit ? `de ${money(T.limit)} en total` : 'Sin tarjetas', T.avail < 0 ? 'neg' : 'pos')}
+    ${kpi('Dinero en cuentas', money(T.money), '', T.money < 0 ? 'neg' : '')}
+    ${kpi('Dinero libre', money(T.money - R), '', T.money - R < 0 ? 'neg' : '')}
+    ${kpi('Efectivo', money(T.efectivo), '')}
+    ${kpi('Deuda de tarjetas', money(T.debt), '', T.debt > 0 ? 'neg' : '')}
+    ${kpi('Cupo disponible', money(T.avail), '', T.avail < 0 ? 'neg' : 'pos')}
   </div>
   ${T.nCash ? '' : '<div class="pflag info" style="margin-bottom:16px">Cuando agregues tu primera cuenta, el Resumen y el Patrimonio pasan a usar los saldos reales de tus cuentas.</div>'}
   <div class="sec-head"><h3>Efectivo y cuentas</h3><div class="btns" style="margin:0"><button class="btn btn-soft btn-sm" data-a="add" data-k="transfers" ${cash.length >= 2 ? '' : 'disabled title="Necesitas al menos dos cuentas"'}>⇄ Transferir</button><button class="btn btn-primary btn-sm" data-a="add" data-k="accounts">+ Agregar</button></div></div>
   ${grid(cash, ['Aún no tienes cuentas', 'Agrega tu efectivo y tus cuentas con el saldo que muestran hoy.'])}
   ${(() => { const trs = S.transfers.filter(t => t.date.slice(0,7) === ui.month).sort((a, b) => b.date.localeCompare(a.date)); if (!trs.length) return '';
     const nm = id => S.accounts.find(a => a.id === id) || {name:'Cuenta eliminada', entity:'otra'};
-    return `<div class="card" style="margin-bottom:20px"><h3>Transferencias <span>${esc(monthName(ui.month))} · no son ingresos ni gastos</span></h3><table class="ltab"><tbody>${trs.map(t => `<tr><td class="c-meta">${dShort(t.date)}</td>
+    return `<div class="card" style="margin-bottom:20px"><h3>Transferencias</h3><table class="ltab"><tbody>${trs.map(t => `<tr><td class="c-meta">${dShort(t.date)}</td>
       <td class="c-main"><span class="ccfrom">${logoHTML(nm(t.from))}${esc(nm(t.from).name)}</span> <span class="muted">→</span> <span class="ccfrom">${logoHTML(nm(t.to))}${esc(nm(t.to).name)}</span>${t.desc ? `<div class="muted" style="font-size:12px">${esc(t.desc)}</div>` : ''}</td>
       <td class="r c-amt"><b>${money(t.amount)}</b>${t.fee ? `<div class="neg" style="font-size:12px">comisión − ${money(t.fee).replace('− ', '')}</div>` : ''}</td>
       <td class="act c-act"><button class="ico-btn" data-a="edit" data-k="transfers" data-id="${t.id}" title="Editar">✎</button><button class="ico-btn" data-a="deltr" data-id="${t.id}" title="Eliminar">✕</button></td></tr>`).join('')}</tbody></table></div>`; })()}
   <div class="sec-head"><h3>Tarjetas de crédito</h3></div>
   ${grid(cards, ['Aún no tienes tarjetas', 'Agrega cada tarjeta con su cupo, deuda actual, día de corte y día de pago.'])}
   ${(() => { const c = S.accounts.find(a => a.id === ui.card && isCredit(a)); return c ? ccDetail(c) : ''; })()}
+  ${mob() ? `<div class="only-m">${movesCard(ui.month)}</div>` : ''}
   ${arch.length ? `<details class="card"><summary>Archivadas (${arch.length})</summary><div class="body"><p class="note" style="margin-top:0">Siguen sumando en los totales: archivar solo las oculta de las listas.</p><div class="accs">${arch.map(accCard).join('')}</div></div></details>` : ''}`;
 }
 /* ----- Trabajo fijo (Fase 4) ----- */
@@ -2796,7 +2898,7 @@ function vSalario(){
   </div>
   ${recs.length ? `<div class="card"><h3>Recibidos en ${esc(monthName(k))}</h3><table><tbody>${recs.map(x => `<tr><td>${dShort(x.date)}</td><td>${esc(x.desc)}<div class="muted" style="font-size:12px">pago del ${dShort(x.slot)}${x.note ? ' · ' + esc(x.note) : ''}</div></td><td>${payTag(x.acc)}</td><td class="r pos"><b>+ ${money(x.amount)}</b></td><td class="act">${delBtn('extras', x.id)}</td></tr>`).join('')}</tbody></table></div>` : ''}`;
 }
-const VIEWS = { perfil:vPerfil, datos:vDatos, admin:vAdmin, resumen:vResumen, patrimonio:vPatrimonio, cuentas:vCuentas, salario:vSalario, repartidor:vRepartidor, extras:vExtras, gastos:vGastos, fijos:vFijos, prestamos:vPrestamos, metas:() => vPots('meta'), bolsillos:() => vPots('bolsillo'), inversiones:vInversiones };
+const VIEWS = { reportes:vReportes, perfil:vPerfil, datos:vDatos, admin:vAdmin, resumen:vResumen, patrimonio:vPatrimonio, cuentas:vCuentas, salario:vSalario, repartidor:vRepartidor, extras:vExtras, gastos:vGastos, fijos:vFijos, prestamos:vPrestamos, metas:() => vPots('meta'), bolsillos:() => vPots('bolsillo'), inversiones:vInversiones };
 
 function render(){
   if (!session.profile) return;
@@ -2804,7 +2906,7 @@ function render(){
   /* Protección real de módulos: una vista no disponible (desactivada, o por enlace directo) nunca se pinta */
   if (!VIEWS[ui.view] || !viewOn(ui.view)) ui.view = 'resumen';
   $('nav').innerHTML = NAV.map(([label, items]) => { const its = items.filter(n => viewOn(n[0])); return its.length ? (label ? `<div class="nav-label">${label}</div>` : '') + its.map(n => `<button class="${ui.view === n[0] ? 'on' : ''}" data-a="nav" data-v="${n[0]}" ${ui.view === n[0] ? 'aria-current="page"' : ''}><svg viewBox="0 0 24 24" aria-hidden="true">${n[2]}</svg>${n[1]}</button>`).join('') : ''; }).join('');
-  $('title').textContent = TITLES[ui.view];
+  $('title').textContent = mob() && ui.view === 'cuentas' ? 'Transacciones' : TITLES[ui.view];
   $('mname').textContent = monthName(ui.month);
   const noMonth = ['perfil', 'datos', 'admin'].includes(ui.view);
   document.querySelector('.tb-month').style.display = noMonth ? 'none' : '';
@@ -2814,8 +2916,76 @@ function render(){
   /* Accesibilidad: botones con solo ícono toman su nombre del título */
   document.querySelectorAll('button[title]:not([aria-label])').forEach(b => { if (!b.textContent.trim() || b.textContent.trim().length < 3) b.setAttribute('aria-label', b.title); });
   renderBanners();
+  renderBell(); renderTabbar();
   fitCharts();
 }
+
+/* ---------- Notificaciones (campana), barra inferior del celular, hoja "+" y calendario ---------- */
+let npOpen = false, sheetOpen = false, cal = null;
+const navIcon = v => { const n = NAV.flatMap(g => g[1]).find(x => x[0] === v); return n ? n[2] : ''; };
+const I_TRANS = '<path d="M7 7h13M16 3l4 4-4 4M17 17H4M8 13l-4 4 4 4"/>';
+const I_REP = '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>';
+const I_PLUS = '<path d="M12 5v14M5 12h14"/>';
+const alertsNow = () => { try { return dashboard(todayKey).alerts; } catch(e){ return []; } };
+function renderBell(){
+  const A = alertsNow(), b = $('bdg');
+  b.textContent = A.length > 9 ? '9+' : String(A.length); b.style.display = A.length ? '' : 'none';
+  $('bell').setAttribute('aria-label', A.length ? `Notificaciones (${A.length})` : 'Notificaciones');
+  $('npanel').innerHTML = `<div class="nph"><b>Notificaciones</b>${A.length ? `<span>${A.length}</span>` : ''}</div>` + (A.length
+    ? A.map((a, i) => `<div class="nrow ${a.lvl}" style="--i:${i}"><span class="ai">${a.i}</span><div class="nt"><div class="at">${a.t}</div>${a.link ? `<a href="#" data-a="${a.link[1]}"${a.link[2] ? ` data-v="${a.link[2]}"` : ''}>${a.link[0]}</a>` : ''}</div></div>`).join('')
+    : '<div class="nempty"><b>Todo en orden</b>No tienes alertas por ahora.</div>');
+}
+function openBell(){ npOpen = true; $('npanel').classList.add('open'); $('bell').setAttribute('aria-expanded', 'true'); }
+function closeBell(){ npOpen = false; $('npanel').classList.remove('open'); $('bell').setAttribute('aria-expanded', 'false'); }
+function renderTabbar(){
+  const t = (v, label, d) => `<button class="tab ${ui.view === v ? 'on' : ''}" data-a="nav" data-v="${v}" ${ui.view === v ? 'aria-current="page"' : ''}><svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg><span>${label}</span></button>`;
+  $('tabbar').innerHTML = t('resumen', 'Inicio', navIcon('resumen')) + t('cuentas', 'Transacciones', I_TRANS) + '<span class="tabgap"></span>' + t('reportes', 'Reportes', I_REP) + t('perfil', 'Perfil', navIcon('perfil'))
+    + `<button class="tabplus" data-a="sheet" aria-label="Registrar" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true">${I_PLUS}</svg></button>`;
+}
+/* Hoja del botón +: lo que más se registra a diario */
+function openSheet(){
+  const cash = S.accounts.filter(a => !isCredit(a) && !a.archived).length;
+  const big = [...(modOn('gastos') ? [['expenses', 'Gasto', '<path d="M12 5v14M7 14l5 5 5-5"/>', 'var(--red)', true]] : []),
+    ['money', 'Dinero', '<path d="M12 19V5M7 10l5-5 5 5"/>', 'var(--green)', true], ['transfer', 'Transferir', I_TRANS, 'var(--accent)', cash >= 2], ['account', 'Cuenta', navIcon('cuentas'), 'var(--accent)', true]];
+  const more = [...(modOn('fijos') ? [['fixed', 'Gasto fijo', navIcon('fijos')]] : []), ...(modOn('prestamos') ? [['loans', 'Préstamo', navIcon('prestamos')]] : []),
+    ...(modOn('metas') ? [['meta', 'Meta de ahorro', navIcon('metas')]] : []), ...(modOn('bolsillos') ? [['bolsillo', 'Bolsillo', navIcon('bolsillos')]] : [])];
+  $('sheet').innerHTML = `<div class="sh-grab"></div><h2 class="sh-t">¿Qué quieres registrar?</h2>
+    <div class="sh-grid">${big.map(b => `<button class="sh-b" data-a="sheetgo" data-w="${b[0]}" ${b[4] ? '' : 'disabled'}><i><svg viewBox="0 0 24 24" aria-hidden="true" style="stroke:${b[3]}">${b[2]}</svg></i>${b[1]}</button>`).join('')}</div>
+    ${more.length ? `<div class="sh-list">${more.map(m => `<button class="sh-r" data-a="sheetgo" data-w="${m[0]}"><svg viewBox="0 0 24 24" aria-hidden="true">${m[2]}</svg><span>${m[1]}</span><em>›</em></button>`).join('')}</div>` : ''}`;
+  sheetOpen = true; document.body.classList.add('sheet-open');
+}
+function closeSheet(after){ sheetOpen = false; document.body.classList.remove('sheet-open'); if (after) setTimeout(after, 230); }
+function sheetGo(w){
+  const run = { expenses:() => openForm('expenses', null, {}), money:() => openForm('income', null, {src:ui.view === 'extras' ? 'independiente' : 'repartidor'}), transfer:() => openForm('transfer', null, {}), account:() => openForm('account', null, {}),
+    fixed:() => openForm('fixed', null, {}), loans:() => openForm('loans', null, {}), meta:() => openForm('pot', null, {kind:'meta', tpl:null}), bolsillo:() => openForm('pot', null, {kind:'bolsillo', tpl:null}) }[w];
+  closeSheet(run);
+}
+/* Calendario propio (estilo Google): el mismo en computador y celular */
+const calIsOpen = () => $('cal').classList.contains('open');
+function paintCal(){
+  const el = cal.el, ym = cal.ym, val = el.dataset.val || '', [y, m] = ym.split('-').map(Number), first = new Date(y, m - 1, 1).getDay(), n = daysIn(ym);
+  const title = new Intl.DateTimeFormat('es-CO', {month:'long', year:'numeric'}).format(new Date(y, m - 1, 1)).replace(/^./, ch => ch.toUpperCase());
+  let cells = ''; for (let i = 0; i < first; i++) cells += '<span></span>';
+  for (let d = 1; d <= n; d++){ const iso = `${ym}-${pad(d)}`; cells += `<button type="button" class="cd ${iso === val ? 'on' : ''} ${iso === todayStr ? 'today' : ''}" data-a="calday" data-d="${iso}" aria-label="${esc(dFull(iso))}"${iso === val ? ' aria-pressed="true"' : ''}>${d}</button>`; }
+  $('cal').innerHTML = `<div class="calscrim" data-a="calclose"></div><div class="calbox" role="dialog" aria-modal="true" aria-label="Elegir fecha">
+    <div class="calh"><b>${esc(title)}</b><button type="button" class="calnav" data-a="calnav" data-d="-1" aria-label="Mes anterior">‹</button><button type="button" class="calnav" data-a="calnav" data-d="1" aria-label="Mes siguiente">›</button></div>
+    <div class="calg">${['D','L','M','M','J','V','S'].map(w => `<i>${w}</i>`).join('')}${cells}</div>
+    <div class="calf">${val ? '<button type="button" class="linkbtn" data-a="calclear">Borrar</button>' : '<span></span>'}<button type="button" class="linkbtn on" data-a="caltoday">Hoy</button></div></div>`;
+}
+function openCal(el){
+  cal = {el, ym:(el.dataset.val || todayStr).slice(0, 7)}; paintCal(); $('cal').classList.add('open');
+  setTimeout(() => { const s = $('cal').querySelector('.cd.on') || $('cal').querySelector('.cd.today') || $('cal').querySelector('.cd'); s && s.focus(); }, 30);
+}
+function closeCal(){ const el = cal && cal.el; $('cal').classList.remove('open'); cal = null; if (el && document.contains(el)) el.focus(); }
+function setCal(iso){
+  const el = cal.el;
+  if (el.dataset.mf){ ui.mf[el.dataset.mf] = iso; $('cal').classList.remove('open'); cal = null; render(); return; }
+  const f = $('form'); if (!f) return closeCal();
+  f.elements[el.dataset.n].value = iso; el.dataset.val = iso; el.textContent = iso ? dFull(iso) : 'Elegir fecha';
+  f.dispatchEvent(new Event('input', {bubbles:true})); closeCal();
+}
+const dpBtn = (attrs, val, empty) => `<button type="button" class="dpb" data-a="datepick" ${attrs} data-val="${esc(val)}">${val ? esc(dFull(val)) : empty}</button>`;
+MQ.addEventListener('change', () => { try { if (session.profile && cloud.ready) render(); } catch(e){} });
 
 /* ---------- Eventos ---------- */
 let tt, rz;
@@ -2823,13 +2993,25 @@ function toast(m){ const t = $('toast'); t.textContent = m; t.classList.add('sho
 
 document.addEventListener('click', e => {
   if (e.target === $('overlay')) return closeForm();
+  if (npOpen && !e.target.closest('.bellwrap')) closeBell();
   const el = e.target.closest('[data-a]');
   if (!el) return;
   if (el.tagName === 'A') e.preventDefault();
+  if (npOpen && el.closest('#npanel')) closeBell();
   const a = el.dataset.a, k = el.dataset.k, id = el.dataset.id;
   switch (a){
     case 'nav': go(el.dataset.v); break;
     case 'menu': document.body.classList.toggle('menu'); break;
+    case 'bell': npOpen ? closeBell() : openBell(); break;
+    case 'sheet': openSheet(); break;
+    case 'sheetclose': closeSheet(); break;
+    case 'sheetgo': sheetGo(el.dataset.w); break;
+    case 'datepick': openCal(el); break;
+    case 'calnav': cal.ym = shift(cal.ym, +el.dataset.d); paintCal(); break;
+    case 'calday': setCal(el.dataset.d); break;
+    case 'calclear': setCal(''); break;
+    case 'caltoday': setCal(todayStr); break;
+    case 'calclose': closeCal(); break;
     case 'prev': ui.month = shift(ui.month,-1); render(); break;
     case 'next': ui.month = shift(ui.month,1); render(); break;
     case 'today': ui.month = todayKey; render(); break;
@@ -2851,11 +3033,11 @@ document.addEventListener('click', e => {
       }
       if (k === 'expenses' && (COLL.expenses().find(x => x.id === id) || {}).tr){ alert('Esta comisión pertenece a una transferencia: edítala o elimínala desde la transferencia (Cuentas y tarjetas).'); break; }
       if (k === 'extras' || k === 'rides'){ const it0 = COLL[k]().find(x => x.id === id), ok = keepCheck(it0, 0); if (ok !== true){ alert('No se puede eliminar: ' + ok); break; } }
-      if (k === 'accounts' && accRefs(id)){ alert('Esta cuenta tiene movimientos registrados y no se puede eliminar sin alterar tu historial. Puedes archivarla.'); break; }
+      if (k === 'accounts' && accRefs(id)){ alert('Esta cuenta tiene movimientos registrados y no se puede eliminar sin alterar tu historial.'); break; }
       if ((k === 'pots' || k === 'invest') && ((COLL[k]().find(x => x.id === id) || {}).tx || []).some(t => t.acc)){
         const n = negAfter(D => { D[k] = D[k].filter(x => x.id !== id); }); if (n){ alert('No se puede eliminar: ' + negMsg(n) + ' Ese dinero ya se usó desde la cuenta.'); break; } }
       const arr = COLL[k](), it = arr.find(x => x.id === id); if (!it) break;
-      const msg = (k === 'pots' || k === 'invest') ? `¿Eliminar “${it.name}”? Se borrará con todo su historial y tu saldo disponible se recalculará.`
+      const msg = k === 'accounts' ? `¿Eliminar “${it.name}”?` : (k === 'pots' || k === 'invest') ? `¿Eliminar “${it.name}”? Se borrará con todo su historial y tu saldo disponible se recalculará.`
         : k === 'recInc' ? `¿Eliminar “${it.name}”? Dejarán de aparecer sus pagos programados. Los pagos que ya confirmaste se conservan como ingresos.` : '¿Eliminar este registro?';
       if (confirm(msg)){ arr.splice(arr.indexOf(it), 1); if (k === 'expenses') unlinkExpense(id); save(); render(); toast('Eliminado'); }
       break; }
@@ -2934,7 +3116,7 @@ document.addEventListener('input', e => {
   if (l && box) box.innerHTML = simResHTML(l);
 });
 document.addEventListener('keydown', e => {
-  if (e.key === 'Escape'){ if (formCtx) closeForm(); else if (document.body.classList.contains('menu')) document.body.classList.remove('menu'); }
+  if (e.key === 'Escape'){ if (calIsOpen()) closeCal(); else if (npOpen) closeBell(); else if (sheetOpen) closeSheet(); else if (formCtx) closeForm(); else if (document.body.classList.contains('menu')) document.body.classList.remove('menu'); }
   /* Teclado: el foco no se escapa del cuadro de diálogo abierto */
   if (e.key === 'Tab' && formCtx){ const els = [...$('modal').querySelectorAll('button:not([disabled]),input:not([disabled]):not([type=hidden]),select:not([disabled]),textarea')].filter(x => x.offsetParent !== null);
     if (!els.length) return; const a = els[0], z = els[els.length - 1];
@@ -3066,7 +3248,7 @@ const actsOf = () => (session.profile && session.profile.activities) || [];
 /* Secciones que la propia persona ocultó (se guardan con sus datos; ocultar nunca borra información) */
 const hiddenMods = () => (S && S.settings && Array.isArray(S.settings.hidden)) ? S.settings.hidden : [];
 const modOn = k => { const mod = MODULES.find(x => x[0] === k); if (!mod) return false; if (mod[3]) return true; if (!session.profile || !modAllowed(k) || hiddenMods().includes(k)) return false; return k === 'repartidor' ? actsOf().includes('repartidor') : true; };
-const viewOn = v => v === 'perfil' || v === 'datos' || (v === 'admin' ? isAdmin() : modOn(VIEW_MOD[v] || ''));
+const viewOn = v => v === 'perfil' || v === 'reportes' || (v === 'datos' || v === 'admin' ? isAdmin() : modOn(VIEW_MOD[v] || ''));
 const modulesMap = on => Object.fromEntries(MODULES.map(m => [m[0], m[3] ? true : on(m[0])]));
 function go(v){
   const ok = !!VIEWS[v] && viewOn(v);
@@ -3384,9 +3566,6 @@ function vPerfil(){
       <div class="seg3" role="group" aria-label="Tema">${['auto', 'light', 'dark'].map(t => `<button class="${pref === t ? 'on' : ''}" data-x="theme" data-t="${t}" aria-pressed="${pref === t}">${t === 'auto' ? 'Automático' : t === 'light' ? 'Claro' : 'Oscuro'}</button>`).join('')}</div>
       <p class="note" style="margin:12px 0 0">Automático sigue la preferencia de tu dispositivo. Cada persona elige la suya.</p></div>
   </div>
-  <div class="card" style="margin-bottom:16px"><h3>Cómo recibes ingresos <span>Personaliza lo que ves</span></h3>
-    <div class="tiles" role="group" aria-label="Actividades económicas">${ACTIVITIES.map(a => `<button type="button" class="tile ${acts.includes(a[0]) ? 'on' : ''}" data-x="act" data-k="${a[0]}" aria-pressed="${acts.includes(a[0])}"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${a[3]}</svg><span><b>${a[1]}</b><small>${a[2]}</small></span><span class="ck" aria-hidden="true">✓</span></button>`).join('')}</div>
-    <p class="note" style="margin:0">Mixto = empleado + independiente. Esto no limita lo que puedes registrar. Si quitas Repartidor, su historial se conserva y reaparece al volver a activarlo.</p></div>
   <div class="card"><h3>Secciones del menú <span>Elige cuáles ver</span></h3>
     ${MODULES.map(m => { const allowed = m[3] || modAllowed(m[0]), needsAct = m[0] === 'repartidor' && !acts.includes('repartidor'), on = modOn(m[0]), locked = m[3] || !allowed || needsAct;
       const why = m[3] ? ' · siempre visible' : !allowed ? ' · desactivado por el administrador' : needsAct ? ' · actívalo eligiendo la actividad Repartidor' : '';
