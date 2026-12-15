@@ -553,6 +553,14 @@ document.documentElement.dataset.theme = window.matchMedia && matchMedia('(prefe
   .calf .linkbtn.on{font-weight:700}
   @media (max-width:900px){
     .toolbar .tb-actions{display:none}
+    /* Cuentas: dos por fila; una sola ocupa todo el ancho; la impar de la última fila queda a medio ancho */
+    .accs{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+    .accs>.acc:only-child{grid-column:1/-1}
+    .accs .acc{padding:14px}
+    .accs .acc .ah{gap:9px}
+    .accs .acc .alogo{width:36px;height:36px;border-radius:10px;padding:5px}
+    .accs .acc .abal{font-size:21px;margin-top:12px}
+    .accs .acc b,.accs .acc .abal{white-space:nowrap}
     main{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
     .only-m{display:block}
     .tabbar{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--card);border-top:1px solid var(--line);padding:8px 4px calc(6px + env(safe-area-inset-bottom))}
