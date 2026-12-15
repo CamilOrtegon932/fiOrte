@@ -405,9 +405,14 @@ document.documentElement.dataset.theme = window.matchMedia && matchMedia('(prefe
     body.menu .scrim{opacity:1;pointer-events:auto}
     .menu-btn{display:inline-flex}
     main{padding:0 14px calc(40px + env(safe-area-inset-bottom))}
-    .toolbar{display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"menu title acts" "month month month";gap:10px 10px;margin:0 -14px;padding:calc(12px + env(safe-area-inset-top)) 14px 10px}
+    .toolbar{display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-columns:auto minmax(0,1fr);grid-template-areas:"menu month" "title title";gap:8px 10px;margin:0 -14px;padding:calc(12px + env(safe-area-inset-top)) 14px 10px}
     .toolbar .menu-btn{grid-area:menu}
     .toolbar h1{grid-area:title;font-size:22px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    .toolbar:not(.notitle) h1{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+    .toolbar:not(.notitle){grid-template-areas:"menu month"}
+    .toolbar.notitle{grid-template-areas:"menu title"}
+    .toolbar.notitle .tb-month{display:none}
+    .toolbar .menu-btn{width:40px;height:40px}
     .toolbar .tb-actions{grid-area:acts}
     .toolbar .tb-month{grid-area:month;display:flex;gap:8px}
     .toolbar .tb-month .seg{flex:1;min-width:0}
@@ -557,10 +562,15 @@ document.documentElement.dataset.theme = window.matchMedia && matchMedia('(prefe
     .accs{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
     .accs>.acc:only-child{grid-column:1/-1}
     .accs .acc{padding:14px}
-    .accs .acc .ah{gap:9px}
+    .accs .acc .ah{display:grid;grid-template-columns:1fr auto;grid-template-areas:"logo x" "at at";gap:8px;align-items:start}
+    .accs .acc .ah .alogo{grid-area:logo}
+    .accs .acc .ah .xbtn{grid-area:x}
+    .accs .acc .ah .at{grid-area:at}
     .accs .acc .alogo{width:36px;height:36px;border-radius:10px;padding:5px}
     .accs .acc .abal{font-size:21px;margin-top:12px}
     .accs .acc b,.accs .acc .abal{white-space:nowrap}
+    .accs .acc .meta{grid-template-columns:1fr;gap:6px}
+    .accs .acc .meta>div{display:flex;flex-direction:column}
     main{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
     .only-m{display:block}
     .tabbar{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--card);border-top:1px solid var(--line);padding:8px 4px calc(6px + env(safe-area-inset-bottom))}
@@ -2917,7 +2927,8 @@ function render(){
   $('title').textContent = mob() && ui.view === 'cuentas' ? 'Transacciones' : TITLES[ui.view];
   $('mname').textContent = monthName(ui.month);
   const noMonth = ['perfil', 'datos', 'admin'].includes(ui.view);
-  document.querySelector('.tb-month').style.display = noMonth ? 'none' : '';
+  document.querySelector('.toolbar').classList.toggle('notitle', noMonth);
+  document.querySelector('.tb-month').style.display = noMonth && !mob() ? 'none' : '';
   document.querySelector('.tb-actions').style.display = noMonth ? 'none' : '';
   document.querySelector('[data-a="add"][data-k="expenses"]').style.display = modOn('gastos') ? '' : 'none';
   $('view').innerHTML = VIEWS[ui.view]();
